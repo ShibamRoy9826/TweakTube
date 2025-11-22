@@ -1,0 +1,52 @@
+{
+  "manifest_version": 2,
+  "name": "TweakTube",
+  "version": "1.1.0",
+  "description": "Helps you to customize youtube to your liking!",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "https://*.youtube.com/*"
+  ],
+  "icons": {
+    "16": "assets/logo_16.png",
+    "32": "assets/logo_32.png",
+    "48": "assets/logo_48.png",
+    "128": "assets/logo_128.png"
+  },
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": false
+  },
+  "web_accessible_resources": [
+    "assets/fonts/*",
+    "themes/*"
+  ],
+  "content_scripts": [
+    {
+      "js": ["scripts/content.js"],
+      "matches": [
+        "https://*.youtube.com/*",
+        "https://youtube.com/*"
+      ]
+    },
+    {
+      "js": ["scripts/preload_content.js"],
+      "matches": [
+        "https://youtube.com/",
+        "https://www.youtube.com/"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "browser_action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": "assets/logo_128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tweaktube@local",
+      "strict_min_version": "91.0"
+    }
+  }
+}
